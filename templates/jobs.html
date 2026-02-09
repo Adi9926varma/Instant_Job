@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Jobs | Instant Job</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80')
+                  no-repeat center center/cover;
+      height: 100vh;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 🧩 Main Container */
+    .container {
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 40px 50px;
+      width: 85%;
+      max-width: 900px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 32px;
+      font-weight: 600;
+    }
+
+    /* 📋 Table Style */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    th {
+      background-color: rgba(255, 255, 255, 0.15);
+      font-weight: 600;
+    }
+
+    td {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    /* 🎨 Status Colors */
+    .status {
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+    .pending { background: #ffb347; color: black; }
+    .approved { background: #00ff95; color: black; }
+    .rejected { background: #ff4c4c; color: white; }
+    .hired { background: #00bfff; color: black; }
+
+    /* 📱 Responsive */
+    @media (max-width: 700px) {
+      .container {
+        padding: 25px;
+      }
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+      tr {
+        margin-bottom: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+        padding: 10px;
+      }
+      th { display: none; }
+      td {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 5px;
+      }
+      td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #ffb347;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>💼 My Job Applications</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Job Title</th>
+          <th>Company</th>
+          <th>Applied On</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Job Title">Frontend Developer</td>
+          <td data-label="Company">Google</td>
+          <td data-label="Applied On">10 Oct 2025</td>
+          <td data-label="Status"><span class="status pending">Pending</span></td>
+        </tr>
+
+        <tr>
+          <td data-label="Job Title">Backend Engineer</td>
+          <td data-label="Company">Amazon</td>
+          <td data-label="Applied On">08 Oct 2025</td>
+          <td data-label="Status"><span class="status approved">Approved</span></td>
+        </tr>
+
+        <tr>
+          <td data-label="Job Title">UI/UX Designer</td>
+          <td data-label="Company">Adobe</td>
+          <td data-label="Applied On">03 Oct 2025</td>
+          <td data-label="Status"><span class="status hired">Hired</span></td>
+        </tr>
+
+        <tr>
+          <td data-label="Job Title">Data Analyst</td>
+          <td data-label="Company">TCS</td>
+          <td data-label="Applied On">01 Oct 2025</td>
+          <td data-label="Status"><span class="status rejected">Rejected</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>
